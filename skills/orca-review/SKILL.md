@@ -99,9 +99,15 @@ tens of minutes — and look for a `question` on each pass. A limit reached is a
 a failure: keep waiting.
 
 `worker-start` can return `turn_start_unobserved` with the spec still sitting unsent in the
-reviewer's composer (or a shell prompt swallowed the first keystroke). Read the terminal the
-start created (`orca terminal read --terminal <reviewer_handle>`), and if the spec is there
-unsent, submit it with `orca terminal send --terminal <reviewer_handle> --enter`.
+reviewer's composer. Read the terminal the start created (`orca terminal read --terminal
+<reviewer_handle>`), and if the spec is there unsent, submit it with
+`orca terminal send --terminal <reviewer_handle> --enter`.
+
+Read it even when the start reports `turn_started`: a prompt in the new shell can swallow the
+first keystroke of the agent command, so the agent never starts. oh-my-zsh's
+`Would you like to update? [Y/n]` ate the `c` of `claude` and left `command not found: laude`.
+There is no composer to submit into then: `worker-release`, `orca terminal close`, and
+`worker-start` again. The prompt is answered now, so the second shell starts clean.
 
 **Wait on the report file, not on the event.** `check --wait` returns the oldest unacknowledged
 batch, and messages can arrive with `deliveryId: null`, which cannot be acknowledged: an
