@@ -152,3 +152,20 @@ shared by every worktree. Leaving the path to the review skill: that is how the 
 started.
 
 **Consequences:** editors hide `.git/`, so the path is reported at the end of every run.
+
+## A dialog in the reviewer's agent is the user's to answer
+
+*2026-12-06 · accepted*
+
+**Issue:** a new reviewer terminal opened on the agent's one-time settings dialog (accept a new
+default for all models, for one model, or keep the old one). Orca typed the spec below it, never
+saw the turn start and escalated. Submitting the spec with `terminal send --enter`, the recovery
+step 2 gives for an unsent spec, would have chosen the highlighted option: a change to the user's
+settings made by the coordinator.
+
+**Decision:** step 2 says not to press Enter on a dialog, to ask the user to answer or close it
+in the reviewer's terminal, then to submit the spec. The user cleared it and the review ran.
+
+**Rejected:** Esc to close it from the coordinator: dismissing a question about the user's
+settings is still answering it for them. Restarting the worker: the dialog shows again until
+someone answers it.

@@ -109,6 +109,11 @@ first keystroke of the agent command, so the agent never starts. oh-my-zsh's
 There is no composer to submit into then: `worker-release`, `orca terminal close`, and
 `worker-start` again. The prompt is answered now, so the second shell starts clean.
 
+The agent itself can open on a one-time dialog (a setting to apply, a new default to accept),
+with the spec typed below it; Orca then escalates that the brief may be unsent. Don't press
+Enter: it picks the highlighted option, a setting that is the user's. Ask the user to answer or
+close it in that terminal, then submit the spec as above.
+
 **Wait on the report file, not on the event.** `check --wait` returns the oldest unacknowledged
 batch, and messages can arrive with `deliveryId: null`, which cannot be acknowledged: an
 answered question then keeps coming back and hides the `worker_done` behind it. Poll for the
