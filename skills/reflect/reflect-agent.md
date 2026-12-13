@@ -223,7 +223,29 @@ already recorded, re-litigated a settled decision, or re-fixed a solved problem,
 finding. Report it — it usually means the memory exists but isn't landing, and the fix is
 sharpening its `description` so it gets recalled.
 
-## 6. Write
+## 6. Run the repo's own checks
+
+A repo can carry its own checks for this pass in `.claude/reflect.md`, at the top level of the
+session's repository (`git -C <cwd> rev-parse --show-toplevel`; the working directory itself if
+it isn't a repo). They are what the user wants verified after every session there: hooks behaving,
+a working process followed, docs kept current.
+
+**If the file exists,** read it and answer every check against the transcript: **held**,
+**broke** with the evidence (the turn, quoted or described), or **not exercised**. Don't mark a
+check *held* just because nothing contradicts it: if the session never reached that situation,
+it is *not exercised*. A file that says no checks are needed gets one line in the report and
+nothing more.
+
+What broke is a learning like any other, so route it through step 4: a defect in a hook goes to
+the hook, a step the session skipped goes to a feedback memory or to `CLAUDE.md`. The check
+result itself isn't a memory.
+
+**If the file is missing,** that never blocks the pass: run every other step as usual. Report
+it, and propose three to six checks drawn from this session: rules the repo's `CLAUDE.md` sets,
+hooks or mods the session relied on, steps the user had to remind it of. If the session offers
+nothing worth checking, say so. You don't create the file; the parent does, if the user wants it.
+
+## 7. Write
 
 Follow the memory conventions from your brief exactly. Beyond them:
 
@@ -236,7 +258,7 @@ Follow the memory conventions from your brief exactly. Beyond them:
   disagrees with the directory is worse than no index.
 - Don't write a memory *about this reflection run*. Don't touch the repo — memory only.
 
-## 7. Report
+## 8. Report
 
 Your report is the only thing that reaches the parent session, and the parent relays it
 to the user. Keep it scannable — filename plus one line, no preamble:
@@ -257,6 +279,9 @@ PROPOSED
 - <skill|mod> <name> — <the quarry in one line; first step>
 OFFERED, NOT SAVED
 - <candidate> — <which bar it failed>
+REPO CHECKS
+- <check> — held | broke: <evidence> | not exercised
+  (no file: "No .claude/reflect.md." followed by the proposed checks, one per line)
 ```
 
 Omit empty sections. If nothing cleared the bars and nothing needed correcting, say that

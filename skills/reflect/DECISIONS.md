@@ -86,3 +86,29 @@ so a defect in one has to be routed to it by name. Inferring mechanical work fro
 alone — for the same reason as operations: polling and re-checking look like ordinary tool calls.
 
 **Consequences:** not yet exercised on a real reflection pass.
+
+## Repos carry their own checks in `.claude/reflect.md`
+
+*2026-12-13 · accepted*
+
+**Issue:** a repo can set up a working process (hooks that guard live systems, a state file to
+keep current, a research-then-propose loop) and the user wants each session checked against it.
+The generic pass has no way to know what that repo expects, and this repo is public, so the
+checks can't live in the skill.
+
+**Decision:** an optional `.claude/reflect.md` at the repo's top level lists the checks. The
+agent answers each one (held, broke with the evidence, or not exercised) under a `REPO CHECKS`
+section, and routes whatever broke like any other learning. A missing file never blocks the
+pass: the agent proposes checks drawn from the session, and the parent asks the user whether to
+create the file. If the user says the repo doesn't need any, the parent creates the file saying
+so, so the question isn't asked again.
+
+**Rejected:** making the file required, which would stop the pass in every repo that predates
+it. Asking only when the file is missing, without writing anything when the user declines:
+the same question would come back at the end of every session. Letting the agent create the
+file: it stays read-only on the repo, as decided above, so the parent writes it on the user's
+answer.
+
+**Consequences:** the parent now writes one file in the repo, and only on the user's answer. A
+check the session never reached is reported *not exercised*, never *held*, so a clean report
+isn't mistaken for a verified one.

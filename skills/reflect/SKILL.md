@@ -89,9 +89,16 @@ own context — and tell the user the reflection ran without transcript backing.
 
 The agent's report never reaches the user on its own. Relay it, keeping its shape:
 **Saved / Updated / Pruned / Corrected / Belongs-elsewhere / Proposed (skill or mod) /
-Offered-not-saved**, one line each with the filename. Keep it short.
+Offered-not-saved / Repo checks**, one line each with the filename. Keep it short.
 
-Three parts to surface rather than trim:
+Four parts to surface rather than trim:
+
+- **Repo checks** — the user's own list for this repo, in `.claude/reflect.md`, answered
+  check by check. Relay it in full, because it answers "was the process followed?". If the
+  repo has no such file, relay the checks the agent proposed and ask whether to create the
+  file with them. If the user says the repo doesn't need any, create `.claude/reflect.md`
+  saying that no repo checks are required, so the question doesn't come back. This file is
+  the only thing in the repo the reflection writes, and only on the user's answer.
 
 - **Belongs elsewhere** — the learnings whose home is a skill, a mod, a decision record, a
   test, a hook, or something the agent had to name for itself. These are the only ones the user can
